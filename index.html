@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tet">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Rosiita Elu | Instituto Profissional de Canossa</title>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { margin: 0; font-family: "Trebuchet MS", Arial, sans-serif; background: #0b1d3a; color: #eef4ff; text-align: center; }
+        nav { position: sticky; top: 0; z-index: 5; padding: 12px; background: #081428; }
+        nav a { margin: 0 10px; color: #eef4ff; text-decoration: none; }
+        nav a:hover { color: #ffd166; }
+        header { min-height: 75vh; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 0 16px; background: radial-gradient(circle, #1f5fbf, #0b1d3a 70%); }
+        .logo { font-size: 90px; animation: book 2s ease-in-out infinite; }
+        .naran { margin: 4px; font-size: 2.2rem; font-weight: bold; color: white; }
+        .badge { margin: 8px 0; padding: 8px 20px; border: 2px solid #ffd166; border-radius: 30px; color: #ffd166; }
+        h1 { margin: 10px; font-size: 2rem; color: #ffd166; }
+        a.btn, button { display: inline-block; padding: 11px 24px; border: 0; border-radius: 30px; background: #ffd166; color: #0b1d3a; font-weight: bold; text-decoration: none; cursor: pointer; transition: 0.2s; }
+        a.btn:hover, button:hover { background: white; transform: scale(1.06); }
+        input { padding: 11px 18px; border: 2px solid #ffd166; border-radius: 30px; background: #12294d; color: #eef4ff; font-size: 1rem; text-align: center; }
+        .grid { display: flex; flex-wrap: wrap; gap: 18px; justify-content: center; padding: 20px; }
+        .kartaun { width: 210px; padding: 22px; background: #12294d; border-radius: 20px; transition: 0.3s; }
+        .kartaun:hover { transform: translateY(-10px) rotate(-2deg); box-shadow: 0 12px 25px #000; }
+        .kartaun div { font-size: 55px; }
+        .stat { width: 150px; padding: 18px; background: #12294d; border-radius: 16px; }
+        .stat b { display: block; font-size: 2rem; color: #ffd166; }
+        #rejistu { position: sticky; bottom: 0; padding: 14px; background: #ffd166; color: #0b1d3a; font-weight: bold; }
+        #rejistu button { background: #0b1d3a; color: #ffd166; margin-left: 8px; }
+        footer { padding: 22px; color: #ffd166; }
+        @keyframes book { 50% { transform: translateY(-16px) rotate(6deg); } }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#uma">Uma</a>
+        <a href="#kursu">Kursu</a>
+        <a href="#nunee">Ami-nia Numeru</a>
+        <a href="#naran">Rejistu</a>
+    </nav>
+
+    <header id="uma">
+        <div class="logo">🎓</div>
+        <p class="naran">Rosiita Elu</p>
+        <div class="badge">Estudante iha</div>
+        <h1>INSTITUTO PROFISSIONAL DE CANOSSA</h1>
+        <p>Hamutuk ita harii futuru di'ak liu</p>
+        <a class="btn" href="#kursu">Haree Kursu</a>
+    </header>
+
+    <h2 id="kursu">Ami-nia Kursu</h2>
+    <div class="grid">
+        <div class="kartaun"><div>💻</div><h3>Informátika</h3><p>Aprende programasaun no website.</p><button onclick="hili('Informátika')">Hili</button></div>
+        <div class="kartaun"><div>📊</div><h3>Kontabilidade</h3><p>Aprende jere osan no relatóriu.</p><button onclick="hili('Kontabilidade')">Hili</button></div>
+        <div class="kartaun"><div>🏨</div><h3>Turizmu</h3><p>Aprende serbisu iha hotél no viajen.</p><button onclick="hili('Turizmu')">Hili</button></div>
+    </div>
+
+    <h2 id="nunee">Ami-nia Numeru</h2>
+    <div class="grid">
+        <div class="stat"><b data-total="300">0</b>Estudante</div>
+        <div class="stat"><b data-total="20">0</b>Mestre</div>
+        <div class="stat"><b data-total="3">0</b>Kursu</div>
+    </div>
+
+    <h2 id="naran">Rejistu</h2>
+    <input id="input-naran" placeholder="Hakerek ita-nia naran">
+
+    <div id="rejistu">
+        <span id="teksu">Kursu ne'ebé hili: seidauk</span>
+        <button onclick="rejistu()">Rejistu</button>
+    </div>
+
+    <footer>&copy; 2026 Rosiita Elu | Estudante INSTITUTO PROFISSIONAL DE CANOSSA</footer>
+
+    <script>
+        let kursu = "";
+        function hili(naran) {
+            kursu = naran;
+            document.getElementById("teksu").textContent = "Kursu ne'ebé hili: " + naran;
+        }
+        function rejistu() {
+            const naran = document.getElementById("input-naran").value.trim();
+            if (naran === "") { alert("Favór hakerek ita-nia naran uluk."); return; }
+            if (kursu === "") { alert("Hili uluk kursu ida."); return; }
+            alert("Obrigada, " + naran + "! Ita rejistu ona iha kursu " + kursu + ".");
+        }
+        document.querySelectorAll("[data-total]").forEach(el => {
+            const total = +el.dataset.total;
+            let n = 0;
+            const tempu = setInterval(() => {
+                n += Math.ceil(total / 60);
+                if (n >= total) { n = total; clearInterval(tempu); }
+                el.textContent = n;
+            }, 30);
+        });
+    </script>
+</body>
+</html>
